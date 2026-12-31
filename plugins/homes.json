@@ -1,0 +1,36 @@
+{
+  "id": "homes",
+  "name": "Homes",
+  "icon": "wood",
+  "category": "gameplay",
+  "summary": "Players save places and go back to them. Keeps them in MySQL.",
+  "version": "1.0.0",
+  "language": "Go",
+  "kind": "full",
+  "author": "CoreLight",
+  "license": "LGPL-3.0",
+  "source": "https://github.com/CoreLightMc/CoreLight/tree/main/examples/homes",
+  "updated": "2026-12-31",
+  "about": [
+    "Every player can save places under a name and return to them later.",
+    "It needs a MySQL database in corelight.yml. Without one it stays off and says so in the console."
+  ],
+  "commands": [
+    [
+      "/sethome [name]",
+      "Saves this place as a home",
+      "everyone"
+    ],
+    [
+      "/home [name]",
+      "Goes to a home",
+      "everyone"
+    ],
+    [
+      "/homes",
+      "Lists your homes",
+      "everyone"
+    ]
+  ],
+  "file": "homes.zip"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "hello",
+  "name": "Hello",
+  "icon": "ruby_apple",
+  "category": "tools",
+  "summary": "A greeting, a command, a form and a repeating task, to learn from.",
+  "version": "1.0.0",
+  "language": "Go",
+  "kind": "full",
+  "author": "CoreLight",
+  "license": "LGPL-3.0",
+  "source": "https://github.com/CoreLightMc/CoreLight/tree/main/examples/hello",
+  "updated": "2026-12-31",
+  "about": [
+    "A small plugin to read before you write your own. It has a settings file, an event, a command with a form and a task that repeats."
+  ],
+  "commands": [
+    [
+      "/hello",
+      "Says hello",
+      "hello.command"
+    ]
+  ],
+  "file": "hello.zip"
+}

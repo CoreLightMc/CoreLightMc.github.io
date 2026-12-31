@@ -1,0 +1,25 @@
+{
+  "id": "shop",
+  "name": "Shop",
+  "icon": "gift_side",
+  "category": "economy",
+  "summary": "A chest menu where players buy items with emeralds.",
+  "version": "1.0.0",
+  "language": "Go",
+  "kind": "full",
+  "author": "CoreLight",
+  "license": "LGPL-3.0",
+  "source": "https://github.com/CoreLightMc/CoreLight/tree/main/examples/shop",
+  "updated": "2026-12-31",
+  "about": [
+    "Type /shop, click an offer and pay with the emeralds in your inventory. Items, amounts and prices are in the settings."
+  ],
+  "commands": [
+    [
+      "/shop",
+      "Opens the shop",
+      "everyone"
+    ]
+  ],
+  "file": "shop.zip"
+}

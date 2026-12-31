@@ -1,0 +1,26 @@
+{
+  "id": "furniture",
+  "name": "Furniture",
+  "icon": "gift_top",
+  "category": "content",
+  "summary": "A chair, a table, a lamp, a coloured window, a trampoline and a present.",
+  "version": "1.0.0",
+  "language": "Go",
+  "kind": "full",
+  "author": "CoreLight",
+  "license": "LGPL-3.0",
+  "source": "https://github.com/CoreLightMc/CoreLight/tree/main/examples/furniture",
+  "updated": "2026-12-31",
+  "about": [
+    "Blocks with models of their own, made in Blockbench. The cushion of the chair changes its colour, and the trampoline throws players up.",
+    "The present drops one to three diamonds when it is broken."
+  ],
+  "commands": [
+    [
+      "/furniture",
+      "Gives one of every piece",
+      "furniture.command"
+    ]
+  ],
+  "file": "furniture.zip"
+}

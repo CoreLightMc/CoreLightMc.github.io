@@ -1,0 +1,47 @@
+{
+  "id": "fakeplayers",
+  "name": "FakePlayers",
+  "icon": "ruby_crown",
+  "category": "tools",
+  "summary": "Fake players that join, walk, dig, build, fight and chat, for load tests.",
+  "version": "1.1.0",
+  "language": "Go",
+  "kind": "full",
+  "author": "sowrooush",
+  "license": "LGPL-3.0",
+  "source": "https://github.com/CoreLightMc-Bundle/FakePlayers",
+  "updated": "2026-12-31",
+  "about": [
+    "A server without players has nothing to measure. This plugin brings some in, a few each second, with eight behaviours from miner to social.",
+    "Blocks that they change are put back after a minute and when the server stops. After a crash they are not, so test in a world that may change.",
+    "They count for max-players, and other plugins take them for real players. Run /timings 60 while they play to see where the time goes."
+  ],
+  "commands": [
+    [
+      "/fake add 20",
+      "Adds 20 fake players near you",
+      "fakeplayers.use"
+    ],
+    [
+      "/fake add 20 miner",
+      "Adds 20 with one behaviour",
+      "fakeplayers.use"
+    ],
+    [
+      "/fake do fighter",
+      "Changes what all of them do",
+      "fakeplayers.use"
+    ],
+    [
+      "/fake list",
+      "Shows how many there are, and where",
+      "fakeplayers.use"
+    ],
+    [
+      "/fake remove all",
+      "Sends all of them away",
+      "fakeplayers.use"
+    ]
+  ],
+  "file": "fakeplayers.zip"
+}

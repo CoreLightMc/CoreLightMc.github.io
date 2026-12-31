@@ -1,0 +1,24 @@
+{
+  "id": "gems",
+  "name": "Gems",
+  "icon": "ruby",
+  "category": "content",
+  "summary": "A gem of its own, the ore it comes from, and a trader at the spawn.",
+  "version": "1.0.0",
+  "api": "1.0",
+  "language": "Rust",
+  "kind": "isolated",
+  "author": "CoreLight",
+  "license": "LGPL-3.0",
+  "source": "https://github.com/CoreLightMc/CoreLight/tree/main/examples/plugins/gems",
+  "updated": "2026-12-31",
+  "about": [
+    "Adds the sapphire and its ore, which needs an iron pickaxe and drops one or two gems. The server sends the pictures to players as a resource pack.",
+    "A trader at the spawn gives 8 emeralds for a sapphire. If the plugin Kits is installed, the trader also sells its Miner kit for 4 sapphires."
+  ],
+  "commands": [],
+  "optional": [
+    "kits 1.0 or newer"
+  ],
+  "file": "gems.wasm"
+}

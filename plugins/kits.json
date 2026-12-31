@@ -1,0 +1,33 @@
+{
+  "id": "kits",
+  "name": "Kits",
+  "icon": "ruby_pickaxe",
+  "category": "gameplay",
+  "summary": "Players choose a kit from a chest menu, once every ten minutes.",
+  "version": "1.0.0",
+  "api": "1.0",
+  "language": "Go",
+  "kind": "isolated",
+  "author": "CoreLight",
+  "license": "LGPL-3.0",
+  "source": "https://github.com/CoreLightMc/CoreLight/tree/main/examples/plugins/kits",
+  "updated": "2026-12-31",
+  "about": [
+    "Type /kits and a chest opens with one item for each kit. A click gives everything in it. What does not fit into the inventory is dropped at the player’s feet.",
+    "The kits are in kits.json, which the plugin writes at the first start with a Miner and a Fighter kit. It takes up to 27 kits and tells you which item name is wrong.",
+    "Other plugins can give a kit through the function \"give\"."
+  ],
+  "commands": [
+    [
+      "/kits",
+      "Opens the menu",
+      "everyone"
+    ],
+    [
+      "/kits reload",
+      "Reads kits.json again",
+      "kits.reload"
+    ]
+  ],
+  "file": "kits.wasm"
+}

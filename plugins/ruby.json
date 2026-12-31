@@ -1,0 +1,20 @@
+{
+  "id": "ruby",
+  "name": "Ruby",
+  "icon": "ruby_sword",
+  "category": "content",
+  "summary": "A full set of custom items and blocks: ore, gem, sword, crown, apple and lamp.",
+  "version": "1.0.0",
+  "language": "Go",
+  "kind": "full",
+  "author": "CoreLight",
+  "license": "LGPL-3.0",
+  "source": "https://github.com/CoreLightMc/CoreLight/tree/main/examples/ruby",
+  "updated": "2026-12-31",
+  "about": [
+    "The ore leaves a gem, the crown can be worn, the apple has an effect and the lamp switches on with a click.",
+    "All pictures are inside the plugin. The server makes a resource pack of them, so players do not download anything by hand."
+  ],
+  "commands": [],
+  "file": "ruby.zip"
+}
