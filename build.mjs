@@ -84,14 +84,13 @@ const browse = up => `<a class="btn btn--line" href="${up}plugins/index.html">${
 const code = cls => `<section class="sec ${cls}"><div class="wrap split"><div class="split__copy"><h2>${T.home.code}</h2><p class="lead">${T.home.codeLead}</p><p>${T.home.codeMore}</p><a href="${DOCS}api/guide.md">${T.home.codeLink}</a></div>
 <div class="code"><div class="code__tabs" role="tablist" aria-label="Go / Rust"><button type="button" role="tab" id="t-go" aria-controls="c-go" aria-selected="true">Go</button><button type="button" role="tab" id="t-rs" aria-controls="c-rs" aria-selected="false" tabindex="-1">Rust</button></div><div role="tabpanel" id="c-go" aria-labelledby="t-go"><pre>${GO}</pre></div><div role="tabpanel" id="c-rs" aria-labelledby="t-rs" hidden><pre>${RUST}</pre></div></div></div></section>`
 const starters = (up, cls) => `<section class="sec ${cls}"><div class="wrap"><div class="head"><h2>${T.home.start}</h2></div><ul class="cards">${['kits', 'gems', 'fakeplayers'].map(id => card(up, plugins.find(p => p.id === id))).join('')}</ul><p style="margin-top:28px"><a href="${up}plugins/index.html">${fill(T.home.all, { n: num(plugins.length) })}</a></p></div></section>`
-const loops = `<div class="loops">${T.home.worldNames.map(n => `<div class="loop"><span class="loop__name">${n}</span><span class="track"><canvas aria-hidden="true"></canvas></span><span class="loop__tps" aria-live="polite">20 TPS</span></div>`).join('')}</div>`
+const minors = [...new Set(versions.map(v => v.split('.').slice(0, 2).join('.')))].reverse()
+const supported = `<dl class="versions">${minors.map(m => `<div><dt>${m}</dt><dd><ul>${versions.filter(v => v.startsWith(m + '.')).reverse().map(v => `<li>${v}</li>`).join('')}</ul></dd></div>`).join('')}</dl>`
 const home = up => `
-<section class="hero"><div class="wrap"><h1>${T.home.h1}</h1><p class="lead">${T.home.lead}</p><div class="row">${get(up)}${browse(up)}</div>
-${loops}</div></section>
-<section class="sec next"><div class="wrap under"><div><h2>${T.home.worlds}</h2><p>${T.home.worldsLead}</p></div><button class="btn btn--line" type="button" data-busy="${T.home.overload}" data-calm="${T.home.calm}">${T.home.overload}</button></div></section>
-<section class="sec next"><div class="wrap"><div class="head"><h2>${fill(T.home.versions, { n: num(versions.length) })}</h2><p class="lead">${T.home.versionsLead}</p></div>
-<div class="pick"><output>${versions.at(-1)}</output><p>${T.home.canJoin}</p><input type="range" min="0" max="${versions.length - 1}" value="${versions.length - 1}" aria-label="${T.home.pick}" data-versions="${versions.join(' ')}"></div></div></section>
-${starters(up, 'next')}${code('next')}
+<section class="hero"><div class="wrap"><h1>${T.home.h1}</h1><p class="lead">${T.home.lead}</p><div class="row">${get(up)}${browse(up)}</div></div></section>
+${starters(up, 'next')}
+<section class="sec next"><div class="wrap"><div class="head"><h2>${fill(T.home.versions, { n: num(versions.length) })}</h2><p class="lead">${T.home.versionsLead}</p></div>${supported}</div></section>
+${code('next')}
 <section><div class="wrap close"><div><h2>${T.home.end}</h2><p class="lead" style="margin-top:12px">${T.home.endLead}</p></div>${get(up)}</div></section>`
 
 function page(path, { title, description, body }) {
