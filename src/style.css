@@ -188,10 +188,6 @@ pre.cmd { background: var(--soft); color: var(--ink); border-radius: var(--r); p
   html { font-size: 16px; }
   .lead { font-size: 18px; }
   .top .wrap { gap: 8px; height: 64px; position: relative; justify-content: space-between; }
-  .js .burger { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; font: 500 16px var(--sans); color: var(--on-sky); background: none; border: 1px solid currentColor; border-radius: var(--r); }
-  .js .nav { display: none; }
-  .js .nav.open { display: grid; position: absolute; inset: 64px calc(-1 * var(--gut)) auto; z-index: 4; background: var(--sky); border-block: 1px solid var(--line); padding: 8px 8px 16px; }
-  .nav a { padding: 13px 12px; font-size: 18px; }
   .top .btn { display: none; }
   .sec { padding: 64px 0; }
   .sec--tight { padding: 40px 0 64px; }
@@ -222,7 +218,6 @@ pre.cmd { background: var(--soft); color: var(--ink); border-radius: var(--r); p
 }
 pre, code, .ltr { direction: ltr; unicode-bidi: isolate; text-align: left; }
 .sec.next { padding-top: 0; }
-.js .burger { border: 0; background: var(--soft); border-radius: var(--r); }
 @media (max-width: 760px) {
   .filters { display: grid; grid-template-columns: minmax(0, 1fr); }
   .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); }
@@ -263,7 +258,7 @@ p, li, dd, small { text-wrap: pretty; }
 .theme svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .theme .sun, [data-theme="dark"] .theme .moon { display: none; } [data-theme="dark"] .theme .sun { display: block; }
 .top .theme { margin-inline-end: -24px; }
-@media (max-width: 760px) { .top .theme { margin-inline: auto 0; } }
+@media (max-width: 760px) { .top .theme { margin-inline: auto -2px; } }
 
 /* the program */
 .gets { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -276,3 +271,20 @@ p, li, dd, small { text-wrap: pretty; }
 @media (max-width: 760px) { .get { grid-template-columns: minmax(0, 1fr); padding: 24px; } .get .btn { grid-column: 1; grid-row: auto; margin-top: 14px; } }
 .gets + p a { white-space: nowrap; }
 @media (max-width: 350px) { .versions ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* the menu on a phone: two lines that become a cross, and a page of links */
+.nav__more { display: none; }
+@media (max-width: 760px) {
+  .js .burger { position: relative; display: block; flex: none; width: 44px; height: 44px; margin-inline-end: -10px; padding: 0; border: 0; border-radius: var(--r); background: none; color: var(--ink); cursor: pointer; }
+  .burger i::before, .burger i::after { content: ""; position: absolute; left: 11px; right: 11px; top: 21px; height: 2px; border-radius: 2px; background: currentColor; transition: transform var(--ease); }
+  .burger i::before { transform: translateY(-4px); } .burger i::after { transform: translateY(4px); }
+  .burger[aria-expanded="true"] i::before { transform: rotate(45deg); } .burger[aria-expanded="true"] i::after { transform: rotate(-45deg); }
+  .js .nav { position: absolute; top: 63px; inset-inline: calc(-1 * var(--gut)); height: calc(100vh - 63px); height: calc(100dvh - 63px); display: flex; flex-direction: column; gap: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px var(--gut) 28px; background: var(--paper); visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity var(--ease), transform var(--ease), visibility .3s; }
+  .js .nav.open { visibility: visible; opacity: 1; transform: none; }
+  .nav > a { padding: 18px 0; font-size: 21px; line-height: 1.4; color: var(--ink); border-bottom: 1px solid var(--line); border-radius: 0; }
+  .nav > a:hover { background: none; }
+  .nav > a[aria-current] { color: var(--accent-2); }
+  .nav__more { display: grid; gap: 6px; margin-top: auto; padding-top: 28px; text-align: center; }
+  .top .nav__more .btn { display: flex; min-height: 52px; color: #fff; font-size: 17px; }
+  .menu { overflow: hidden; } .menu .top { background: var(--paper); backdrop-filter: none; }
+}

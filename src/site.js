@@ -2,9 +2,18 @@ const root = document.documentElement
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const burger = document.querySelector('.burger'), nav = document.querySelector('.nav')
-burger?.addEventListener('click', () => {
-  burger.setAttribute('aria-expanded', nav.classList.toggle('open'))
+const menu = open => {
+  nav.classList.toggle('open', open)
+  root.classList.toggle('menu', open)
+  burger.setAttribute('aria-expanded', open)
+}
+burger.addEventListener('click', () => menu(!nav.classList.contains('open')))
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !nav.classList.contains('open')) return
+  menu(false); burger.focus()
 })
+matchMedia('(min-width: 761px)').addEventListener('change', () => menu(false))
+addEventListener('pagehide', () => menu(false)) // so that going back doesn't show an open menu
 
 for (const tabs of document.querySelectorAll('[role=tablist]')) {
   const all = [...tabs.children]

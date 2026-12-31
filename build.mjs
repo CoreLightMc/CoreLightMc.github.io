@@ -30,6 +30,8 @@ writeFileSync('public/downloads/SHA256SUMS.txt', Object.values(program).map(p =>
 for (const f of ['style.css', 'site.js']) cpSync('src/' + f, 'public/' + f)
 // GitHub Pages serves the files as they are
 writeFileSync('public/.nojekyll', '')
+// a changed file gets a new address, so that no browser shows a new page with the old styles
+const stamp = f => createHash('sha256').update(readFileSync('src/' + f)).digest('hex').slice(0, 8)
 const pages = []
 build(en, '', fa)
 build(fa, 'fa/', en)
@@ -97,6 +99,7 @@ function page(path, { title, description, body }) {
     const address = f => SITE + f + path.replace(/index\.html$/, '')
 pages.push(address(folder))
 const up = '../'.repeat(path.split('/').length - 1) || './'
+const twin = up + (folder ? '../' : other.lang + '/') + path // the same page in the other language
     const html = `<!doctype html>
 <html lang="${T.lang}" dir="${T.dir}">
 <head>
@@ -117,20 +120,20 @@ const up = '../'.repeat(path.split('/').length - 1) || './'
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=${T.lang === 'fa' ? 'Vazirmatn' : 'Figtree'}:wght@400..700&display=swap">
-<link rel="stylesheet" href="${up}${assets}style.css">
+<link rel="stylesheet" href="${up}${assets}style.css?v=${stamp('style.css')}">
 <script>{ const r = document.documentElement; let t; try { t = localStorage.getItem('theme') } catch {} r.classList.add('js'); r.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') }</script>
-<script src="${up}${assets}site.js" defer></script>
+<script src="${up}${assets}site.js?v=${stamp('site.js')}" defer></script>
 </head>
 <body>
 <header class="sky top"><div class="wrap">
 <a class="skip" href="#main">${T.nav.skip}</a>
 <a class="brand" href="${up}index.html"><img src="${up}${assets}img/logo.png" alt="" width="44" height="44" style="border-radius:10px"><bdi>CoreLight</bdi></a>
-<nav class="nav" id="nav" aria-label="${T.nav.menu}">${NAV.map(([to, name]) => `<a href="${up}${to}index.html"${path.startsWith(to) ? ' aria-current="page"' : ''}>${name}</a>`).join('')}<a href="${REPO}">${T.nav.github}</a></nav>
-<button class="theme" type="button" aria-label="${T.nav.dark}" title="${T.nav.dark}"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>${get(up)}<button class="burger" type="button" aria-expanded="false" aria-controls="nav">${T.nav.menu}</button>
+<nav class="nav" id="nav" aria-label="${T.nav.menu}">${NAV.map(([to, name]) => `<a href="${up}${to}index.html"${path.startsWith(to) ? ' aria-current="page"' : ''}>${name}</a>`).join('')}<a href="${REPO}">${T.nav.github}</a><div class="nav__more">${get(up)}<a href="${twin}" lang="${other.lang}" hreflang="${other.lang}">${other.name}</a></div></nav>
+<button class="theme" type="button" aria-label="${T.nav.dark}" title="${T.nav.dark}"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>${get(up)}<button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="${T.nav.menu}"><i></i></button>
 </div></header>
 <main id="main">${body(up).trim()}</main>
 <footer class="dark"><div class="foot"><div class="wrap"><p>${T.foot.legal}</p>
-<nav aria-label="CoreLight"><a href="${REPO}">${T.foot.source}</a><a href="${REPO}/issues">${T.foot.issues}</a><a href="${DOCS}ROADMAP.md">${T.foot.roadmap}</a><a href="${REPO}/tree/main/changelog">${T.foot.changelog}</a><a href="${up}${folder ? '../' : other.lang + '/'}${path}" lang="${other.lang}" hreflang="${other.lang}">${other.name}</a></nav></div></div></footer>
+<nav aria-label="CoreLight"><a href="${REPO}">${T.foot.source}</a><a href="${REPO}/issues">${T.foot.issues}</a><a href="${DOCS}ROADMAP.md">${T.foot.roadmap}</a><a href="${REPO}/tree/main/changelog">${T.foot.changelog}</a><a href="${twin}" lang="${other.lang}" hreflang="${other.lang}">${other.name}</a></nav></div></div></footer>
 </body>
 </html>
 `
