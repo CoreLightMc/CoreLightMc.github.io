@@ -1,4 +1,5 @@
 // Makes the website: node build.mjs writes it to public/. It needs no packages.
+import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import en from './src/text/en.mjs'
@@ -16,6 +17,16 @@ rmSync('public', { recursive: true, force: true })
 mkdirSync('public')
 cpSync('src/img', 'public/img', { recursive: true })
 cpSync('files', 'public/files', { recursive: true })
+
+// the program itself: the newest files in downloads/, with their checksums
+const program = Object.fromEntries(readdirSync('downloads').map(f => {
+  const [, version, system] = f.match(/^corelight-v([\d.]+)-(windows|linux)-amd64\.(?:zip|tar\.gz)$/) ?? fail(`downloads/${f}: unknown name`)
+  const bytes = readFileSync('downloads/' + f)
+  return [system, { file: f, version, size: Math.round(bytes.length / 1e6) + ' MB', sum: createHash('sha256').update(bytes).digest('hex') }]
+}))
+if (!program.windows || program.windows.version !== program.linux?.version) fail('downloads/ needs one file for Windows and one for Linux, of the same version')
+cpSync('downloads', 'public/downloads', { recursive: true })
+writeFileSync('public/downloads/SHA256SUMS.txt', Object.values(program).map(p => `${p.sum}  ${p.file}\n`).join(''))
 for (const f of ['style.css', 'site.js']) cpSync('src/' + f, 'public/' + f)
 // GitHub Pages serves the files as they are
 writeFileSync('public/.nojekyll', '')
@@ -108,7 +119,7 @@ const up = '../'.repeat(path.split('/').length - 1) || './'
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=${T.lang === 'fa' ? 'Vazirmatn' : 'Figtree'}:wght@400..700&display=swap">
 <link rel="stylesheet" href="${up}${assets}style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>{ const r = document.documentElement; let t; try { t = localStorage.getItem('theme') } catch {} r.classList.add('js'); r.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') }</script>
 <script src="${up}${assets}site.js" defer></script>
 </head>
 <body>
@@ -116,7 +127,7 @@ const up = '../'.repeat(path.split('/').length - 1) || './'
 <a class="skip" href="#main">${T.nav.skip}</a>
 <a class="brand" href="${up}index.html"><img src="${up}${assets}img/logo.png" alt="" width="44" height="44" style="border-radius:10px"><bdi>CoreLight</bdi></a>
 <nav class="nav" id="nav" aria-label="${T.nav.menu}">${NAV.map(([to, name]) => `<a href="${up}${to}index.html"${path.startsWith(to) ? ' aria-current="page"' : ''}>${name}</a>`).join('')}<a href="${REPO}">${T.nav.github}</a></nav>
-${get(up)}<button class="burger" type="button" aria-expanded="false" aria-controls="nav">${T.nav.menu}</button>
+<button class="theme" type="button" aria-label="${T.nav.dark}" title="${T.nav.dark}"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>${get(up)}<button class="burger" type="button" aria-expanded="false" aria-controls="nav">${T.nav.menu}</button>
 </div></header>
 <main id="main">${body(up).trim()}</main>
 <footer class="dark"><div class="foot"><div class="wrap"><p>${T.foot.legal}</p>
@@ -149,8 +160,11 @@ ${p.commands?.length ? `<h2>${G.commands}</h2><ul class="cmds">${p.commands.map(
 <aside><dl class="facts">${[[G.version, p.version], [G.updated, new Date(p.updated).toLocaleDateString(T.lang === 'en' ? 'en-GB' : T.lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })], [G.access, tag(p)], p.api && [G.api, fill(G.newer, { v: p.api })], [G.written, p.language], p.t.optional.length && [G.works, p.t.optional.join(T.lang === 'fa' ? '، ' : ', ')], [G.author, `<bdi>${esc(p.author)}</bdi>`], [G.license, `<bdi>${esc(p.license)}</bdi>`]].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></aside></div></section>` })
 
 const D = T.download
-page('download/index.html', { title: D.title, description: D.description, body: () => `${head(D.h1, D.lead)}
-<section class="sec sec--tight"><div class="wrap split"><div class="split__copy"><h2>${D.build}</h2><p>${D.need}</p></div>${steps(D.steps, [`git clone ${REPO}\ncd CoreLight`, 'go run ./tools/bundle -o bin/corelight.exe', './bin/corelight.exe run', 'op YourName'])}</div></section>
+const got = up => `<div class="gets">${['windows', 'linux'].map(s => `<div class="get"><h2>${D[s][0]}</h2><p>${D[s][1]}</p><a class="btn" href="${up}${assets}downloads/${program[s].file}" download>${D.button}<bdi>${program[s].size}</bdi></a></div>`).join('')}</div><p>${fill(D.sums, { url: `${up}${assets}downloads/SHA256SUMS.txt` })}</p>`
+page('download/index.html', { title: D.title, description: D.description, body: up => `${head(D.h1, fill(D.lead, { v: program.windows.version }))}
+<section class="sec sec--tight"><div class="wrap">${got(up)}</div></section>
+<section class="sec next"><div class="wrap split"><div class="split__copy"><h2>${D.start}</h2><p>${D.startLead}</p></div>${steps(D.startSteps, ['', '', 'op YourName'])}</div></section>
+<section class="sec next"><div class="wrap split"><div class="split__copy"><h2>${D.build}</h2><p>${D.need}</p></div>${steps(D.steps, [`git clone ${REPO}\ncd CoreLight`, 'go run ./tools/bundle -o bin/corelight.exe', './bin/corelight.exe run'])}</div></section>
 <section class="sec next"><div class="wrap two"><div><h2 style="margin-bottom:24px">${D.works}</h2>${items(D.worksList)}</div><div><h2 style="margin-bottom:24px">${D.missing}</h2>${items(D.missingList, 'plain--no')}<p style="margin-top:24px"><a href="${DOCS}ROADMAP.md">${D.roadmap}</a></p></div></div></section>` })
 
 const links = list => `<ul class="list">${list.map(([to, name, about]) => `<li><a href="${DOCS}${to}"><strong>${name}</strong><span>${about}</span></a></li>`).join('')}</ul>`

@@ -23,10 +23,25 @@ for (const tabs of document.querySelectorAll('[role=tablist]')) {
   })
 }
 
+const theme = document.querySelector('.theme')
+theme.addEventListener('click', () => {
+  const set = () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    theme.setAttribute('aria-pressed', root.dataset.theme === 'dark')
+    try { localStorage.setItem('theme', root.dataset.theme) } catch {}
+    dispatchEvent(new Event('theme'))
+  }
+  document.startViewTransition && !still ? document.startViewTransition(set) : set()
+})
+theme.setAttribute('aria-pressed', root.dataset.theme === 'dark')
+
 // each world draws its own ticks; the busy one falls behind and the others go on
 const loops = [...document.querySelectorAll('.loop')]
 if (loops.length) {
-  const css = getComputedStyle(root), ink = css.getPropertyValue('--tick').trim(), ruby = css.getPropertyValue('--ruby').trim(), gap = 22
+  const gap = 22
+  let ink, ruby
+  const colours = () => { const css = getComputedStyle(root); ink = css.getPropertyValue('--mark').trim(); ruby = css.getPropertyValue('--dim').trim() }
+  colours()
   const state = loops.map((el, i) => ({ el, canvas: el.querySelector('canvas'), tps: el.querySelector('.loop__tps'), at: i * 7, rate: 20, busy: false }))
   const draw = s => {
     const c = s.canvas, d = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight
@@ -59,6 +74,7 @@ if (loops.length) {
     if (seen && !was) { last = performance.now(); requestAnimationFrame(run) }
   }).observe(document.querySelector('.loops'))
   addEventListener('resize', () => state.forEach(draw))
+  addEventListener('theme', () => { colours(); state.forEach(draw) })
 }
 
 // the plugin search works on the cards that are already on the page

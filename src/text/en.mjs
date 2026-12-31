@@ -1,7 +1,7 @@
 // All words of the site in English, the main language. The words about each plugin are in plugins/.
 export default {
   lang: 'en', dir: 'ltr', name: 'English',
-  nav: { plugins: 'Plugins', docs: 'Docs', submit: 'Submit a plugin', github: 'GitHub', get: 'Get CoreLight', menu: 'Menu', skip: 'Skip to content' },
+  nav: { plugins: 'Plugins', docs: 'Docs', submit: 'Submit a plugin', github: 'GitHub', get: 'Get CoreLight', menu: 'Menu', dark: 'Dark mode', skip: 'Skip to content' },
   foot: {
     legal: 'CoreLight is free software under the LGPL-3.0. It isn’t made or approved by Mojang or Microsoft. Minecraft is a trademark of Microsoft.',
     source: 'Source code', issues: 'Report a problem', roadmap: 'Roadmap', changelog: 'Changelog',
@@ -18,7 +18,7 @@ export default {
     code: 'Plugins in Go or Rust', codeLead: 'Both languages get the same API. A plugin becomes one file that works on Windows and Linux.',
     codeMore: 'It runs in a memory of its own, so a mistake in a plugin can’t take the server down. If it hangs or uses too much memory, only the plugin starts again.', codeLink: 'Read the plugin guide',
     start: 'Plugins to start with', all: 'See all {n} plugins',
-    end: 'Start your server', endLead: 'CoreLight is still in development, and all of its code is open. You can build it from source today.',
+    end: 'Start your server', endLead: 'Download it for Windows or Linux, unpack it and join your own world.',
   },
   plugins: {
     title: 'Plugins for CoreLight servers', description: 'Find plugins for CoreLight, with their source code, their versions and what they may reach on your server.',
@@ -39,10 +39,14 @@ export default {
     version: 'Version', updated: 'Updated', access: 'Access', api: 'Plugin API', newer: '{v} or newer', written: 'Written in', works: 'Works with', author: 'Author', license: 'Licence',
   },
   download: {
-    title: 'Get CoreLight for Windows and Linux', description: 'Build CoreLight from source on Windows or Linux, and start your first Bedrock server.',
-    h1: 'Get CoreLight', lead: 'There is no finished download yet. CoreLight is in development, and the first public release will appear here. Until then you can build it yourself on Windows or Linux.',
+    title: 'Download CoreLight for Windows and Linux', description: 'Download CoreLight for Windows or Linux and start your own Minecraft Bedrock server.',
+    h1: 'Get CoreLight', lead: 'Version {v} for Windows and Linux. It’s still in development, so keep a copy of the worlds you care about.',
+    windows: ['Windows', 'Windows 10 or newer, 64-bit'], linux: ['Linux', 'Any 64-bit Intel or AMD system'], button: 'Download', sums: 'To check a file, compare it with its <a href="{url}">SHA-256 checksum</a>.',
+    start: 'Start your server', startLead: 'Nothing has to be installed. Only plugins with full access need Go.',
+    startSteps: [['Unpack the file', 'Give it a folder of its own. Your worlds, settings and plugins go there too.'], ['Start it', 'On Windows, open <code>start.bat</code>. The program isn’t signed yet, so Windows may warn you: choose “More info”, then “Run anyway”. On Linux, run <code>./start.sh</code>.'], ['Join it', 'In the game, add a server with the address <code>127.0.0.1</code> and the port <code>19132</code>. To become an operator, type this into the console:']],
+
     build: 'Build it from source', need: 'You need <a href="https://go.dev/dl/">Go 1.26</a> or newer, and Git.',
-    steps: [['Get the source', ''], ['Build the program', 'On Linux, leave out <code>.exe</code> here and in the next step.'], ['Start the server', 'It makes the folder <code>run</code>, with your worlds, settings and plugins.'], ['Join it', 'In the game, add a server with the address <code>127.0.0.1</code>. The port is in <code>run/server.properties</code>. To become an operator, type this into the console:']],
+    steps: [['Get the source', ''], ['Build the program', 'On Linux, leave out <code>.exe</code> here and in the next step.'], ['Start the server', 'It makes the folder <code>run</code>, with your worlds, settings and plugins.']],
     works: 'What works', worksList: ['Survival and creative play, with crafting, furnaces, enchanting and brewing', 'Fighting, bows, potions, hunger and experience', 'Several worlds in one server, from the game’s own world folders', 'Custom items and blocks, menus and forms from plugins'],
     missing: 'What’s missing', missingList: ['Mobs that walk and attack on their own', 'Redstone dust, pistons and working hoppers', 'Fishing rods, shields and crossbows', 'End portals', 'Tests with the real game on every version; bots have joined with most of them'], roadmap: 'Read the full roadmap',
   },

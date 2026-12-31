@@ -20,6 +20,11 @@ jobs:
         with:
           node-version: 24
       - run: node build.mjs
+      - name: Start the Linux download
+        run: |
+          tar xzf downloads/corelight-*-linux-amd64.tar.gz -C "$RUNNER_TEMP"
+          (sleep 15; echo stop) | timeout 60 "$RUNNER_TEMP/corelight/start.sh" | tee out.txt
+          grep -q 'READY' out.txt
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
