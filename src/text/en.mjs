@@ -37,7 +37,7 @@ export default {
   },
   download: {
     title: 'Download CoreLight for Windows and Linux', description: 'Download CoreLight for Windows or Linux and start your own Minecraft Bedrock server.',
-    h1: 'Get CoreLight', lead: 'Version {v} for Windows and Linux. It’s still in development, so keep a copy of the worlds you care about.',
+    h1: 'Get CoreLight', lead: 'Version {v} for Windows and Linux. It’s a public beta, so keep a copy of the worlds you care about.',
     windows: ['Windows', 'Windows 10 or newer, 64-bit'], linux: ['Linux', 'Any 64-bit Intel or AMD system'], button: 'Download', sums: 'To check a file, compare it with its <a href="{url}">SHA-256 checksum</a>.',
     start: 'Start your server', startLead: 'Nothing has to be installed. Only plugins with full access need Go.',
     startSteps: [['Unpack the file', 'Give it a folder of its own. Your worlds, settings and plugins go there too.'], ['Start it', 'On Windows, open <code>start.bat</code>. The program isn’t signed yet, so Windows may warn you: choose “More info”, then “Run anyway”. On Linux, run <code>./start.sh</code>.'], ['Join it', 'In the game, add a server with the address <code>127.0.0.1</code> and the port <code>19132</code>. To become an operator, type this into the console:']],
